@@ -34,7 +34,7 @@ return {
 				html = { "biome-check" },
 				svelte = { "prettier" },
 				json = { "prettier" },
-				astro = { "prettier" },
+				astro = { "biome-check" },
 				yaml = { "prettier" },
 				graphql = { "prettier" },
 				liquid = { "prettier" },

@@ -84,3 +84,12 @@ rule({
 	move = { 1200, 663 },
 	content = "video",
 })
+
+rule({
+	name = "Heronite",
+	match = {
+		initial_class = "app.heronite.Heronite",
+	},
+	workspace = 9,
+	fullscreen = true,
+})
