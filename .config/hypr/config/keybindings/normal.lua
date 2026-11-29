@@ -1,7 +1,7 @@
 --apps
 local terminal = "ghostty"
 local multiplexer = "ghostty -e ~/.config/scripts/herdr_session_list.sh"
-local fileManager = "nemo"
+local fileManager = "favnyr"
 local browser = "helium-browser"
 -- local music = "kitty -T 'tidal' -e riptide"
 local music = "tidal-hifi"

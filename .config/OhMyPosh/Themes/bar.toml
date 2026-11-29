@@ -125,7 +125,7 @@
   [[blocks.segments]]
     leading_diamond = ''
     trailing_diamond = ''
-    template = ' {{ .Full }}'
+    template = '  {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }} '
     foreground = 'p:bg'
     background = 'p:blue'
     type = 'python'
