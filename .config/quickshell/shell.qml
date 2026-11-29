@@ -1,15 +1,6 @@
 import Quickshell
-import QtQuick
+import qs.modules.bar
 
-FloatingWindow {
-  visible: true
-  width: 200
-  height: 100
-
-  Text {
-    anchors.centerIn: parent
-    text: "Hello, From Quickshell!!"
-    color: "#0db9d7"
-    font.pixelSize: 18
-  }
+ShellRoot {
+  Bar {}
 }
