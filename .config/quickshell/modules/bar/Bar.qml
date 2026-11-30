@@ -3,7 +3,9 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
-import qs.components.bar
+import qs.components.bar.clock
+import qs.components.bar.systemInfo
+import qs.components.bar.workspaces
 
 import "../../config/config.js" as Config
 

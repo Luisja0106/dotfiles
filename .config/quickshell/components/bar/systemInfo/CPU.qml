@@ -2,8 +2,9 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 import qs.services
+import qs.components.bar.utils
 
-import "../../config/config.js" as Config
+import "../../../config/config.js" as Config
 
 Rectangle {
   id: root

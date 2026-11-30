@@ -1,7 +1,8 @@
 import Quickshell
 import QtQuick
+import qs.components.bar.utils
 
-import "../../config/config.js" as Config
+import "../../../config/config.js" as Config
 
 Rectangle {
   id: clock
@@ -30,5 +31,11 @@ Rectangle {
       text: Qt.formatDateTime(systemClock.date, "ddd, dd. MMM HH:mm")
       color: Config.colors.fg
     }
+  }
+
+  MouseArea {
+    anchors.fill: parent
+    hoverEnabled: true
+    cursorShape: Qt.PointingHandCursor
   }
 }

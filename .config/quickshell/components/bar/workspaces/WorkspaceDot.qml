@@ -3,7 +3,7 @@ import Quickshell.Hyprland
 import QtQuick
 
 
-import "../../config/config.js" as Config
+import "../../../config/config.js" as Config
 
 Rectangle {
  id: dot
