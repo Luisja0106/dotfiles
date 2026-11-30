@@ -33,8 +33,14 @@ Rectangle {
   }
 
   MouseArea {
+    id: mouse
     anchors.fill: parent
     hoverEnabled: true
-    cursorShape: Qt.PointingHandCursor
+  }
+
+  CalendarPopup {
+    target: clock
+    currentDate: systemClock.date
+    visible: mouse.containsMouse
   }
 }
