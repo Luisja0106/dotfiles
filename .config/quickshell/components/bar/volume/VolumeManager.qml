@@ -48,4 +48,17 @@ Rectangle {
         }
       }
   }
+
+  WheelHandler {
+    property int accumulated: 0
+    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+ 
+    onWheel: event => {
+      accumulated += event.angleDelta.y
+      if (Math.abs(accumulated) < 120) return
+ 
+      Audio.setVolume(Audio.volume + (accumulated > 0 ? 0.01 : -0.01))
+      accumulated = 0
+    }
+  }
 }
