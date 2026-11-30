@@ -12,8 +12,7 @@ Rectangle {
   property var lastCpuTotal: 0
 
   color: Config.colors.dark_8
-  implicitHeight: parent.height
-  height: cpuRow.height + 6
+  implicitHeight: cpuRow.implicitHeight + 6
   implicitWidth: cpuRow.implicitWidth + 12
   radius: height / 2
 
@@ -75,4 +74,14 @@ Rectangle {
       }
     }
   }
+  
+  MouseArea {
+    anchors.fill: parent
+    hoverEnabled: true
+    cursorShape: Qt.PointingHandCursor
+    onClicked: {
+      Quickshell.execDetached(["ghostty", "--title=btop", "-e", "btop"])
+    }
+  }
+
 }
