@@ -29,7 +29,9 @@ Rectangle {
     spacing: 6
 
     Repeater {
-      model: workspaces.workspacesIds
+      model: ScriptModel {
+        values:  workspaces.workspacesIds
+      }
 
       delegate: WorkspaceDot {}
     }
