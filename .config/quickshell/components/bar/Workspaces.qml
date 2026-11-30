@@ -12,6 +12,7 @@ Rectangle {
   implicitWidth: workspaceRow.implicitWidth + 12
 
 
+
   readonly property var workspacesIds: {
     const ids = [1, 2, 3, 4 , 5]
 
@@ -34,6 +35,33 @@ Rectangle {
       }
 
       delegate: WorkspaceDot {}
+    }
+  }
+
+  function focusWorkspace(id) {
+    Hyprland.dispatch(`hl.dsp.focus({ workspace = "${id}" })`)
+  }
+
+  function stepWorkspace(step) {
+    const position = workspacesIds.indexOf(Hyprland.focusedWorkspace?.id)
+    if (position === -1) return
+  
+    const lastPosition = workspacesIds.length - 1
+    const target = Math.max(0, Math.min(lastPosition, position + step))
+  
+    if (target !== position) focusWorkspace(workspacesIds[target])
+  }
+  
+  WheelHandler {
+    property int accumulated: 0
+    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+ 
+    onWheel: event => {
+      accumulated += event.angleDelta.y
+      if (Math.abs(accumulated) < 120) return
+ 
+      workspaces.stepWorkspace(accumulated > 0 ? -1 : 1)
+      accumulated = 0
     }
   }
 }

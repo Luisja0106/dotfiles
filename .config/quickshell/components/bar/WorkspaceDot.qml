@@ -12,11 +12,17 @@ Rectangle {
  property var ws: Hyprland.workspaces.values.find(w => w.id === modelData)
  property bool isCurrentWorkspace: ws?.focused ?? false
  property bool isUrgentWorkspace: ws?.urgent ?? false
+ readonly property bool isExtraWs: modelData > workspaces.workspacesIds.length
  property bool hovered: false
+ readonly property bool showNumber: isCurrentWorkspace || isUrgentWorkspace || hovered || isExtraWs
 
  anchors.verticalCenter: parent.verticalCenter
- width: isCurrentWorkspace ? 30 : 10
- height: isCurrentWorkspace ? 15 : 10
+ width: {
+   if(isCurrentWorkspace) return 30
+   if(showNumber) return 20
+   return 10
+ }
+ height: showNumber ? 15 : 10
  radius: height / 2
 
  color: {
@@ -32,7 +38,7 @@ Rectangle {
 
  Text {
    anchors.centerIn: parent
-   visible: dot.isCurrentWorkspace
+   visible: dot.showNumber
    text: dot.modelData.toString()
    font {
      pixelSize: 14
@@ -47,7 +53,7 @@ Rectangle {
    }
    hoverEnabled: true
    cursorShape: Qt.PointingHandCursor
-   onClicked: Hyprland.dispatch(`hl.dsp.focus({workspace = "${dot.modelData.toString()}"})`)
+   onClicked: workspaces.focusWorkspace(dot.modelData)
    onContainsMouseChanged: dot.hovered = containsMouse
  }
 }
