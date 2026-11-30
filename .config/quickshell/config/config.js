@@ -21,6 +21,6 @@ const colors = {
 
 const bar = {
 	fontFamily: "JetBrainsMono Nerd Font",
-	fontSize: 17,
+	fontSize: 15,
 	height: 40,
 };

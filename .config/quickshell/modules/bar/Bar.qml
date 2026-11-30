@@ -35,6 +35,12 @@ PanelWindow {
       anchors.margins: 8
 
       Workspaces {}
+
+      Item {
+        Layout.fillWidth: true
+      }
+
+      SystemInfo {}
     }
   }
 }
