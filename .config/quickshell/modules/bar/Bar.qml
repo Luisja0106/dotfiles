@@ -3,21 +3,38 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
+import "../../components/bar"
 
 import "../../config/config.js" as Config
 
 
 PanelWindow {
-  anchors.top: true
-  anchors.left: true
-  anchors.right: true
+  anchors {
+    top: true
+    right: true
+    left: true
+  }
+  margins {
+    top: 10
+    left: 20
+    right: 20
+  }
   implicitHeight: Config.bar.height
-  color: Config.colors.bg
+  color: "transparent"
+  Rectangle {
+    anchors.fill: parent
+    color: Config.colors.dark_9
 
-  Text {
-    anchors.centerIn: parent
-    text: "Fast change, work?"
-    color: Config.colors.fg
-    font.pixelSize: 18
+    border {
+      width: 1
+      color: Config.colors.accent
+    }
+
+    RowLayout {
+      anchors.fill: parent
+      anchors.margins: 8
+
+      Workspaces {}
+    }
   }
 }
