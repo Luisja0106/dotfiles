@@ -8,4 +8,5 @@ Row {
  spacing: 9
 
  CPU {}
+ RAM {}
 }
