@@ -3,7 +3,7 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
-import "../../components/bar"
+import qs.components.bar
 
 import "../../config/config.js" as Config
 
@@ -35,6 +35,12 @@ PanelWindow {
       anchors.margins: 8
 
       Workspaces {}
+
+      Item {
+        Layout.fillWidth: true
+      }
+
+      Clock {}
 
       Item {
         Layout.fillWidth: true
