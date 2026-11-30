@@ -42,13 +42,10 @@ PanelWindow {
         Layout.fillWidth: true
       }
 
-      Clock {}
-
-      Item {
-        Layout.fillWidth: true
-      }
-
       SystemInfo {}
+    }
+    Clock {
+      anchors.centerIn: parent
     }
   }
 }

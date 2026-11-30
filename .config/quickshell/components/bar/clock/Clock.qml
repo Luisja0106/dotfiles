@@ -6,9 +6,8 @@ import "../../../config/config.js" as Config
 
 Rectangle {
   id: clock
-  anchors.centerIn: parent
-  implicitHeight: parent.implicitHeight
-  implicitWidth: clockRow.implicitWidth + 12
+  implicitHeight: clockRow.implicitHeight + 12
+  implicitWidth: clockRow.implicitWidth + 15
   radius: height / 2
   color: Config.colors.dark_8
 
