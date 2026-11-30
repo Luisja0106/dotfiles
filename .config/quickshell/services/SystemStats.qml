@@ -32,16 +32,19 @@ Singleton {
     onLoaded: root.updateCpuUsage(statFileCpu.text())
   }
 
-  function getMemNum(line) {
+  function readMemValue(line) {
     const fields = line.trim().split(/\s+/)
     return Number(fields[1]) || 0
   }
 
   function updateMemUsage(content) {
-    const total = getMemNum(content.split("\n")[0])
-    const used = (total - getMemNum(content.split("\n")[2]))
+    const lines = content.split("\n")
+    const total = readMemValue(lines[0]) //line 0: MemTotal
+    const used = (total - readMemValue(lines[2])) //line 2: MemAvailable
 
-    memUsage = Math.round(100 * used / total)
+    if (total > 0 && used >= 0) {
+      memUsage = Math.round(100 * used / total)
+    }
   }
 
   FileView {
