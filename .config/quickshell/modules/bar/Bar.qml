@@ -6,6 +6,7 @@ import QtQuick.Layouts
 import qs.components.bar.clock
 import qs.components.bar.systemInfo
 import qs.components.bar.workspaces
+import qs.components.bar.volume
 
 import "../../config/config.js" as Config
 
@@ -35,6 +36,7 @@ PanelWindow {
     RowLayout {
       anchors.fill: parent
       anchors.margins: 8
+      spacing: 6
 
       Workspaces {}
 
@@ -42,6 +44,7 @@ PanelWindow {
         Layout.fillWidth: true
       }
 
+      VolumeManager {} 
       SystemInfo {}
     }
     Clock {
