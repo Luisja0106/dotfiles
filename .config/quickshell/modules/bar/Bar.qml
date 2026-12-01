@@ -4,6 +4,7 @@ import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
 import qs.components.bar.sections
+import qs.services
 
 import "../../config/config.js" as Config
 
@@ -23,11 +24,11 @@ PanelWindow {
   color: "transparent"
   Rectangle {
     anchors.fill: parent
-    color: Config.colors.dark_9
+    color: Theme.dark_9
     radius: 2
     border {
       width: 2
-      color: Config.colors.dark_7
+      color: Theme.dark_7
     }
 
     RowLayout {

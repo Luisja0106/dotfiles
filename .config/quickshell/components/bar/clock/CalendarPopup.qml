@@ -2,8 +2,7 @@ import Quickshell
 import QtQuick
 import QtQuick.Controls
 import qs.components.bar.utils
-
-import "../../../config/config.js" as Config
+import qs.services
 
 PopupWindow {
   id: calendarPopup
@@ -25,10 +24,10 @@ PopupWindow {
     implicitWidth: content.implicitWidth + 24
     implicitHeight: content.implicitHeight + 24
     radius: 12
-    color: Config.colors.dark_9
+    color: Theme.dark_9
     border {
       width: 1
-      color: Config.colors.accent
+      color: Theme.accent
     }
 
     Column {
@@ -48,7 +47,7 @@ PopupWindow {
         delegate: BarText {
           required property string shortName
           text: shortName
-          color: Config.colors.highlight
+          color: Theme.highlight
           horizontalAlignment: Text.AlignHCenter
         }
       }
@@ -64,7 +63,7 @@ PopupWindow {
         delegate: BarText {
           required property var model
           text: model.day
-          color: model.today ? Config.colors.accent : Config.colors.fg
+          color: model.today ? Theme.accent : Theme.fg
           opacity: model.month === grid.month ? 1 : 0.3
           horizontalAlignment: Text.AlignHCenter
           verticalAlignment: Text.AlignVCenter

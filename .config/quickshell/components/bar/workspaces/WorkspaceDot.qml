@@ -1,6 +1,7 @@
 import Quickshell
 import Quickshell.Hyprland
 import QtQuick
+import qs.services
 
 
 import "../../../config/config.js" as Config
@@ -26,11 +27,11 @@ Rectangle {
  radius: height / 2
 
  color: {
-   if(isCurrentWorkspace) return Config.colors.accent
-   if(isUrgentWorkspace) return Config.colors.urgent
-   if(hovered) return Config.colors.white
-   if(ws) return Config.colors.highlight
-   return Config.colors.muted
+   if(isCurrentWorkspace) return Theme.accent
+   if(isUrgentWorkspace) return Theme.urgent
+   if(hovered) return Theme.white
+   if(ws) return Theme.highlight
+   return Theme.muted
  }
 
  Behavior on width { NumberAnimation { duration: 150 } }

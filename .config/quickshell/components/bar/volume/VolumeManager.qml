@@ -9,7 +9,7 @@ Rectangle {
   id: root
   implicitHeight: Config.bar.pillHeight
   implicitWidth: volumeRow.implicitWidth + 12
-  color: Config.colors.surface
+  color: Theme.surface
   radius: height / 2
   Row {
     id: volumeRow
@@ -22,7 +22,7 @@ Rectangle {
         if(Audio.volume < 0.30) return ""
         return ""
       }
-      color: Audio.muted ? Config.colors.urgent : Config.colors.highlight
+      color: Audio.muted ? Theme.urgent : Theme.highlight
     }
 
     BarText {
