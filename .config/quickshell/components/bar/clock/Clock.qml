@@ -1,15 +1,14 @@
 import Quickshell
 import QtQuick
 import qs.components.bar.utils
-
-import "../../../config/config.js" as Config
+import qs.services
 
 Rectangle {
   id: clock
   implicitHeight: clockRow.implicitHeight + 12
   implicitWidth: clockRow.implicitWidth + 15
   radius: height / 2
-  color: Config.colors.dark_8
+  color: Theme.dark_8
 
   SystemClock {
     id: systemClock
@@ -23,12 +22,12 @@ Rectangle {
 
     BarText {
       text: ""
-      color: Config.colors.highlight
+      color: Theme.highlight
     }
 
     BarText {
       text: Qt.formatDateTime(systemClock.date, "ddd, dd. MMM HH:mm")
-      color: Config.colors.fg
+      color: Theme.fg
     }
   }
 

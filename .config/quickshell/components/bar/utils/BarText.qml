@@ -1,9 +1,10 @@
 import QtQuick
+import qs.services
 
 import "../../../config/config.js" as Config
 
 Text {
-  color: Config.colors.fg
+  color: Theme.fg
 
   font {
     pixelSize: Config.bar.fontSize

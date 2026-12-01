@@ -1,12 +1,13 @@
 import Quickshell
 import Quickshell.Hyprland
 import QtQuick
+import qs.services
 
 import "../../../config/config.js" as Config
 
 Rectangle {
   id: workspaces
-  color: Config.colors.surface
+  color: Theme.surface
   radius: height / 2
   implicitHeight: Config.bar.pillHeight
   implicitWidth: workspaceRow.implicitWidth + 12

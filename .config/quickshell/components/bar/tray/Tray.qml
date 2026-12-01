@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Services.SystemTray
 import QtQuick
 import qs.components.bar.utils
+import qs.services
 
 import "../../../config/config.js" as Config
 
@@ -10,7 +11,7 @@ Rectangle {
   implicitHeight: Config.bar.pillHeight
   implicitWidth: contentRow.implicitWidth + 12
   radius: height / 2
-  color: Config.colors.surface
+  color: Theme.surface
 
   HoverHandler {
     id: hover
@@ -48,7 +49,7 @@ Rectangle {
     BarText {
       anchors.verticalCenter: parent.verticalCenter
       text: "󰇘"
-      color: Config.colors.highlight
+      color: Theme.highlight
     }
   }
 }
