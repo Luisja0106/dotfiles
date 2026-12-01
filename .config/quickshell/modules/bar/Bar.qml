@@ -27,10 +27,10 @@ PanelWindow {
   Rectangle {
     anchors.fill: parent
     color: Config.colors.dark_9
-
+    radius: 2
     border {
-      width: 1
-      color: Config.colors.accent
+      width: 2
+      color: Config.colors.dark_7
     }
 
     RowLayout {
