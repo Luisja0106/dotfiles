@@ -10,7 +10,7 @@ Rectangle {
   id: root
 
   color: Config.colors.dark_8
-  implicitHeight: cpuRow.implicitHeight + 6
+  implicitHeight: Config.bar.pillHeight
   implicitWidth: cpuRow.implicitWidth + 12
   radius: height / 2
 

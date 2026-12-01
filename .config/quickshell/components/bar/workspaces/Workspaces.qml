@@ -8,7 +8,7 @@ Rectangle {
   id: workspaces
   color: Config.colors.surface
   radius: height / 2
-  implicitHeight: parent.height
+  implicitHeight: Config.bar.pillHeight
   implicitWidth: workspaceRow.implicitWidth + 12
 
 

@@ -23,4 +23,5 @@ const bar = {
 	fontFamily: "JetBrainsMono Nerd Font",
 	fontSize: 15,
 	height: 40,
+	pillHeight: 24,
 };

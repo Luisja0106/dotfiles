@@ -7,7 +7,7 @@ import "../../../config/config.js" as Config
 
 Rectangle {
   id: root
-  implicitHeight: parent.implicitHeight
+  implicitHeight: Config.bar.pillHeight
   implicitWidth: volumeRow.implicitWidth + 12
   color: Config.colors.surface
   radius: height / 2
