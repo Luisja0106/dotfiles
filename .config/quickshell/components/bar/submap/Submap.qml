@@ -18,11 +18,12 @@ Rectangle {
   }
 
   readonly property var colors: ({
-    "default": Theme.surface_variant,
+    "default": Theme.dark_9,
     "gambit": Theme.urgent
   })
 
   readonly property var defaultIcon: ""
+  readonly property var defaultColor: Theme.dark_9
 
   opacity: isActive ? 1 : 0
 
@@ -31,7 +32,7 @@ Rectangle {
 
   radius: height / 2
 
-  color: colors[submap] || Theme.muted
+  color: colors[submap] || defaultColor
 
   Behavior on opacity { NumberAnimation { duration: 80 } }
   Behavior on color { ColorAnimation { duration: 150 } }
