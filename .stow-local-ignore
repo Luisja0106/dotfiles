@@ -2,3 +2,5 @@
 /.atl
 /.engram
 /omp.cache
+.git
+.gitignore
