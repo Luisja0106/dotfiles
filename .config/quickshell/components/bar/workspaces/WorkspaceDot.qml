@@ -22,7 +22,7 @@ Rectangle {
    if(showNumber) return 20
    return 10
  }
- height: showNumber ? 15 : 10
+ height: showNumber ? 20 : 10
  radius: height / 2
 
  color: {
