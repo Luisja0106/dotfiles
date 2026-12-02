@@ -15,7 +15,7 @@ Item {
 
     property int barNumber: 5
     property real barSpacing: 2
-    property real barWidth: soundWave.width / barNumber
+    property real barWidth: (soundWave.width - barSpacing * (barNumber - 1)) / barNumber
     property int minHeight: 4
     property int maxHeight: soundWave.height - 4
 
@@ -45,7 +45,7 @@ Item {
 
           NumberAnimation {
             to: waveRow.minHeight
-            duration: (200 + (index * 120) * 0.8)
+            duration: (200 + (index * 120))*0.8
             easing.type: Easing.InOutSine
           }
         }

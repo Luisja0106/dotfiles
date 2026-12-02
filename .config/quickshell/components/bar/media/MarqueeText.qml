@@ -1,48 +1,67 @@
-import Quickshell
 import QtQuick
 import qs.components.bar.utils
 import qs.services
 
 Item {
-  id: marqueeText
+  id: marquee
+
   required property string text
   required property bool isPlaying
-  property int speed: 30
-  readonly property real maxTextWidth: 200
-  readonly property bool isTextOverflowing: textItem.width > maxTextWidth
+  property real maxWidth: 200
+  property real msPerPixel: 30
 
-  width: isTextOverflowing ? maxTextWidth : textItem.width
-  height: parent.height
+  property real progress: 0
+
+  readonly property real fullWidth: label.implicitWidth
+  readonly property real viewWidth: Math.min(fullWidth, maxWidth)
+  readonly property real overflow: fullWidth - viewWidth
+  readonly property real scrollDuration: Math.max(600, overflow * msPerPixel)
+
+  implicitWidth: viewWidth
+  implicitHeight: label.implicitHeight
   clip: true
 
+  function refresh() {
+    scroll.stop()
+    marquee.progress = 0
+    if (isPlaying && overflow > 0) scroll.start()
+  }
+
+  onTextChanged: refresh()
+  onOverflowChanged: refresh()
+  onIsPlayingChanged: refresh()
+  Component.onCompleted: refresh()
+
   BarText {
-    id: textItem
-    text: marqueeText.text
+    id: label
+    text: marquee.text
     color: Theme.fg
-
-    x: 0
+    x: -marquee.overflow * marquee.progress
     anchors.verticalCenter: parent.verticalCenter
+  }
 
-    property real animationDuration: Math.max(1500, (textItem.implicitWidth - marqueeText.width) * marqueeText.speed)
-    SequentialAnimation on x {
-      running: marqueeText.isPlaying && marqueeText.isTextOverflowing
-      loops: Animation.Infinite
+  SequentialAnimation {
+    id: scroll
+    loops: Animation.Infinite
 
-      PauseAnimation { duration: 800 }
+    PauseAnimation { duration: 800 }
 
-      NumberAnimation {
-        to: marqueeText.width - textItem.width
+    NumberAnimation {
+      target: marquee
+      property: "progress"
+      from: 0
+      to: 1
+      duration: marquee.scrollDuration
+    }
 
-        duration: textItem.animationDuration
-      }
+    PauseAnimation { duration: 1000 }
 
-      PauseAnimation { duration: 1000 }
-
-      NumberAnimation {
-        to: 0 
-        duration: textItem.animationDuration
-      }
-
+    NumberAnimation {
+      target: marquee
+      property: "progress"
+      from: 1
+      to: 0
+      duration: marquee.scrollDuration
     }
   }
 }

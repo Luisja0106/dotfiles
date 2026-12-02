@@ -1,4 +1,3 @@
-import Quickshell
 import QtQuick
 import qs.components.bar.utils
 import qs.components.utils
@@ -24,8 +23,10 @@ Rectangle {
     }
 
     MarqueeText {
+      anchors.verticalCenter: parent.verticalCenter
       text: `${Media.title} 󰍴 ${Media.artist}`
       isPlaying: Media.isPlaying
+      maxWidth: 200
     }
 
     PhosphorIcon {
