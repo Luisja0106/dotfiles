@@ -19,9 +19,8 @@ Rectangle {
     anchors.centerIn: parent
     spacing: 8
 
-    BarText {
-      text: ""
-      color: Theme.accent
+    SoundWave {
+      isPlaying: Media.isPlaying
     }
 
     BarText {
