@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import qs.components.bar.utils
 import qs.services
+import qs.components.utils
 
 Rectangle {
   id: clock
@@ -20,10 +21,11 @@ Rectangle {
     anchors.centerIn: parent
     spacing: 8
 
-    BarText {
-      text: ""
-      color: Theme.highlight
-    }
+    PhosphorIcon {
+      icon: "\uE19A"
+      type: "fill"
+      color: Theme.accent
+    } 
 
     BarText {
       text: Qt.formatDateTime(systemClock.date, "ddd, dd. MMM HH:mm")

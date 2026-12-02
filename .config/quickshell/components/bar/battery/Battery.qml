@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
 import qs.components.bar.utils
+import qs.components.utils
 import qs.services
 
 import "../../../config/config.js" as Config
@@ -22,14 +23,15 @@ Rectangle {
 
 
 
-    BarText {
-      text: {
-        if(Battery.charging) return "󰂋"
-        if(root.percentage <= 20) return "󰁺"
-        if(root.percentage <= 50) return "󰁿"
-        if(root.percentage <= 80) return "󰂁"
-        return "󰁹"
+    PhosphorIcon {
+      icon: {
+        if(Battery.charging) return "\uE0BC"
+        if(root.percentage <= 20) return "\uE7BE"
+        if(root.percentage <= 50) return "\uE7C0"
+        if(root.percentage <= 80) return "\uE7C2"
+        return "\uE7C4"
       }
+      type: "fill"
 
       color: {
         if(root.percentage <= 20) return Theme.error

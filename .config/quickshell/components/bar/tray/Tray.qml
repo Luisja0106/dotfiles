@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Services.SystemTray
 import QtQuick
 import qs.components.bar.utils
+import qs.components.utils
 import qs.services
 
 import "../../../config/config.js" as Config
@@ -47,9 +48,10 @@ Rectangle {
         }
       }
     }
-    BarText {
+    PhosphorIcon {
       anchors.verticalCenter: parent.verticalCenter
-      text: "󰇘"
+      icon: "\uE204"
+      type: "fill"
       color: Theme.highlight
     }
   }

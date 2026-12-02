@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
 import qs.components.bar.utils
+import qs.components.utils
 import qs.services
 
 import "../../../config/config.js" as Config
@@ -37,8 +38,8 @@ Rectangle {
       elide: Text.ElideRight
     }
 
-    BarText {
-      text: Media.isPlaying ? "" : ""
+    PhosphorIcon {
+      icon: Media.isPlaying ? "\uE39E" : "\uE3D0"
       color: Theme.success
     }
   }
