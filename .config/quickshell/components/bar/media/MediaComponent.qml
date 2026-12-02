@@ -11,6 +11,7 @@ Rectangle {
   implicitHeight: Config.bar.pillHeight
   radius: height / 2
   color: Theme.dark_8
+  visible: Media.hasPlayers
 
   Row {
     id: mediaRow
@@ -49,10 +50,7 @@ Rectangle {
     cursorShape: Qt.PointingHandCursor
 
     onClicked: event => {
-      if(event.button === Qt.LeftButton) {
-        Media.togglePlay()
-        return
-      }
+      if(event.button === Qt.LeftButton) Media.togglePlay()
     }
   }
 
@@ -64,11 +62,7 @@ Rectangle {
       accumulated += event.angleDelta.y
       if (Math.abs(accumulated) < 120) return
 
-      if (accumulated > 0) {
-        Media.cycle("next")
-      } else {
-        Media.cycle("previous")
-      }
+      Media.cycle(accumulated > 0 ? 1 : -1)
       accumulated = 0
     }
   }

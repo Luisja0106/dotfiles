@@ -8,14 +8,16 @@ Singleton {
   id: root
 
   property string selectedName: ""
-  readonly property var players: Mpris.players.values
+
+  readonly property var allPlayers: Mpris.players.values
+  readonly property var players: allPlayers.filter(player => hasContent(player))
   readonly property bool hasPlayers: players.length > 0
 
   readonly property MprisPlayer currentPlayer: {
-    if(!hasPlayers) return null
+    if (!hasPlayers) return null
 
-    if (root.selectedName.trim()) {
-      const selectedPlayer = players.find(player => player.dbusName === root.selectedName)
+    if (selectedName) {
+      const selectedPlayer = players.find(player => player.dbusName === selectedName)
       if (selectedPlayer) return selectedPlayer
     }
 
@@ -23,55 +25,54 @@ Singleton {
   }
 
   readonly property bool isPlaying: currentPlayer?.isPlaying ?? false
-  readonly property string title: currentPlayer?.trackTitle || "Unknow Title"
-  readonly property string artist: currentPlayer?.trackArtist || "Unknow Artist"
+  readonly property string title: currentPlayer?.trackTitle || "Unknown Title"
+  readonly property string artist: currentPlayer?.trackArtist || "Unknown Artist"
   readonly property string album: currentPlayer?.trackAlbum ?? ""
   readonly property string sourceName: currentPlayer?.identity ?? ""
 
+  function hasContent(player) {
+    const isStopped = player.playbackState === MprisPlaybackState.Stopped
+    return !isStopped || player.trackTitle !== ""
+  }
+
+  onPlayersChanged: {
+    if (!selectedName) return
+
+    const stillThere = players.some(player => player.dbusName === selectedName)
+    if (!stillThere) selectedName = ""
+  }
+
+  function cycle(step) {
+    if (players.length <= 1) return
+
+    const currentIndex = players.indexOf(currentPlayer)
+    const targetIndex = (currentIndex + step + players.length) % players.length
+    selectedName = players[targetIndex].dbusName
+  }
 
   function togglePlay() {
-    if(!currentPlayer) return
+    if (!currentPlayer) return
 
-    if(currentPlayer.canTogglePlaying){
+    if (currentPlayer.canTogglePlaying) {
       currentPlayer.togglePlaying()
       return
     }
 
-    if(!currentPlayer.isPlaying) {
-      currentPlayer.play()
-    } else {
+    if (currentPlayer.isPlaying && currentPlayer.canPause) {
       currentPlayer.pause()
+      return
+    }
+
+    if (!currentPlayer.isPlaying && currentPlayer.canPlay) {
+      currentPlayer.play()
     }
   }
 
   function previous() {
-    if(!currentPlayer) return
-
-    if(currentPlayer.canGoPrevious) {
-      currentPlayer.previous()
-    }
+    if (currentPlayer?.canGoPrevious) currentPlayer.previous()
   }
 
   function next() {
-    if(!currentPlayer) return
-
-    if(currentPlayer.canGoNext) {
-      currentPlayer.next()
-    }
-  }
-
-  function cycle(state){
-    if(!currentPlayer) return
-    if(players.length <= 1) return
-    
-    if(state === "next") {
-      const currentIndex = players.indexOf(currentPlayer)
-      const nextIndex = (currentIndex + 1) % players.length
-      root.selectedName = players[nextIndex].dbusName
-    } else if(state === "previous") {
-      const currentIndex = players.indexOf(currentPlayer)
-      const previousIndex = (currentIndex - 1 + players.length) % players.length
-      root.selectedName = players[previousIndex].dbusName
-    }
+    if (currentPlayer?.canGoNext) currentPlayer.next()
   }
 }
