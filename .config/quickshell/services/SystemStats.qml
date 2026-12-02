@@ -11,6 +11,8 @@ Singleton {
   property real lastCpuIdle: 0
   property real lastCpuTotal: 0
   property int memUsage: 0
+  property real memUsedGb: 0
+  property real memTotalGb: 0
 
   function updateCpuUsage(content) {
     const firstEnd = content.indexOf("\n")
@@ -51,6 +53,8 @@ Singleton {
     const used = total - readMemValue(line2) // line 2: MemAvailable
 
     if (total > 0 && used >= 0) {
+      memTotalGb = total / 1048576 //kb in gb
+      memUsedGb = used / 1048576
       memUsage = Math.round(100 * used / total)
     }
   }

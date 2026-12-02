@@ -44,6 +44,7 @@ Rectangle {
   }
 
   MouseArea {
+    id: mouse
     anchors.fill: parent
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton | Qt.RightButton
@@ -52,6 +53,12 @@ Rectangle {
     onClicked: event => {
       if(event.button === Qt.LeftButton) Media.togglePlay()
     }
+  }
+
+  Tooltip {
+    target: media
+    shown: mouse.containsMouse
+    text: `Source: ${Media.sourceName}`
   }
 
   WheelHandler {
