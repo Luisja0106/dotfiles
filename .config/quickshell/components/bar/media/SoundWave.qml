@@ -45,7 +45,7 @@ Item {
 
           NumberAnimation {
             to: waveRow.minHeight
-            duration: modelData.duration * 0.8
+            duration: (200 + (index * 120) * 0.8)
             easing.type: Easing.InOutSine
           }
         }

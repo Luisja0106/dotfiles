@@ -17,24 +17,15 @@ Rectangle {
   Row {
     id: mediaRow
     anchors.centerIn: parent
-    spacing: 8
+    spacing: 10
 
     SoundWave {
       isPlaying: Media.isPlaying
     }
 
-    BarText {
-      text: Media.title
-      color: Theme.fg
-      width: 100
-      elide: Text.ElideRight
-    }
-
-    BarText {
-      text: `󰍴 ${Media.artist}`
-      color: Theme.fg
-      width: 100
-      elide: Text.ElideRight
+    MarqueeText {
+      text: `${Media.title} 󰍴 ${Media.artist}`
+      isPlaying: Media.isPlaying
     }
 
     PhosphorIcon {
