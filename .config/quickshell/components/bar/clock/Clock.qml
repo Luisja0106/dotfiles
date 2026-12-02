@@ -37,9 +37,12 @@ Rectangle {
     hoverEnabled: true
   }
 
-  CalendarPopup {
-    target: clock
-    currentDate: systemClock.date
-    visible: mouse.containsMouse
+  Loader {
+    active: mouse.containsMouse
+    sourceComponent: CalendarPopup {
+      target: clock
+      currentDate: systemClock.date
+      visible: true
+    }
   }
 }

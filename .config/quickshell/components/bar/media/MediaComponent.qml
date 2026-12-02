@@ -69,6 +69,7 @@ Rectangle {
       } else {
         Media.cycle("previous")
       }
+      accumulated = 0
     }
   }
 }

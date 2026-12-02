@@ -15,8 +15,8 @@ Singleton {
     if(!hasPlayers) return null
 
     if (root.selectedName.trim()) {
-     const selectedPlayer = players.find(player => player.dbusName === root.selectedName)
-     if(selectedPlayer) return players.find(player => player.dbusName === root.selectedName)
+      const selectedPlayer = players.find(player => player.dbusName === root.selectedName)
+      if (selectedPlayer) return selectedPlayer
     }
 
     return players.find(player => player.isPlaying) || players[0]

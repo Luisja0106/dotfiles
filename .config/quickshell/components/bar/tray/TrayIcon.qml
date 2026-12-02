@@ -2,9 +2,6 @@ import Quickshell
 import Quickshell.Services.SystemTray
 import Quickshell.Widgets
 import QtQuick
-import qs.components.bar.utils
-
-import "../../../config/config.js" as Config
 
 IconImage {
   id: root
@@ -14,10 +11,16 @@ IconImage {
   implicitSize: 16
   source: modelData.icon
 
+  QsMenuAnchor {
+    id: menuAnchor
+    menu: root.modelData.menu
+    anchor.item: root
+    anchor.edges: Edges.Bottom
+    anchor.gravity: Edges.Bottom
+  }
+
   function openMenu() {
-    const window = root.QsWindow.window
-    const position = window.contentItem.mapFromItem(root, 0, root.height)
-    modelData.display(window, position.x, position.y)
+    if (root.modelData.hasMenu) menuAnchor.open()
   }
 
   MouseArea {
