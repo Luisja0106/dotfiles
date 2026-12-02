@@ -7,20 +7,28 @@ IconImage {
   id: root
 
   required property SystemTrayItem modelData
+  required property var trayRoot
+  readonly property bool menuOpen: trayRoot.activeMenuIcon === root
 
   implicitSize: 16
   source: modelData.icon
 
-  QsMenuAnchor {
-    id: menuAnchor
-    menu: root.modelData.menu
-    anchor.item: root
-    anchor.edges: Edges.Bottom
-    anchor.gravity: Edges.Bottom
+  Loader {
+    active: root.menuOpen && root.modelData.hasMenu
+    sourceComponent: TrayMenu {
+      target: root
+      rootMenu: root.modelData.menu
+      onCloseRequested: {
+        if (root.trayRoot.activeMenuIcon === root) {
+          root.trayRoot.activeMenuIcon = null
+        }
+      }
+    }
   }
 
   function openMenu() {
-    if (root.modelData.hasMenu) menuAnchor.open()
+    if (!root.modelData.hasMenu) return
+    root.trayRoot.activeMenuIcon = root.menuOpen ? null : root
   }
 
   MouseArea {
