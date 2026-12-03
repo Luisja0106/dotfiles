@@ -11,7 +11,8 @@ Singleton {
 
   readonly property var allPlayers: Mpris.players.values
   readonly property var players: allPlayers.filter(player => hasContent(player))
-  readonly property bool hasPlayers: players.length > 0
+  readonly property int playerCount: players.length
+  readonly property bool hasPlayers: playerCount > 0
 
   readonly property MprisPlayer currentPlayer: {
     if (!hasPlayers) return null
@@ -23,6 +24,8 @@ Singleton {
 
     return players.find(player => player.isPlaying) || players[0]
   }
+
+  readonly property int currentPlayerIndex: players.indexOf(currentPlayer)
 
   readonly property bool isPlaying: currentPlayer?.isPlaying ?? false
   readonly property string title: currentPlayer?.trackTitle || "Unknown Title"

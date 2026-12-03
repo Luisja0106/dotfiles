@@ -29,6 +29,10 @@ Rectangle {
       maxWidth: 200
     }
 
+    SourcesManager {
+      anchors.verticalCenter: parent.verticalCenter
+    }
+
     PhosphorIcon {
       icon: Media.isPlaying ? "\uE39E" : "\uE3D0"
       color: Theme.success
@@ -50,7 +54,7 @@ Rectangle {
   Tooltip {
     target: media
     shown: mouse.containsMouse
-    text: `Source: ${Media.sourceName}`
+    text: `Source: ${Media.sourceName} (${Media.currentPlayerIndex + 1}/${Media.playerCount})`
   }
 
   WheelHandler {
