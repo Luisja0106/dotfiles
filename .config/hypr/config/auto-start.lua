@@ -1,5 +1,5 @@
 hl.on("hyprland.start", function()
-	hl.exec_cmd("env QT_QUICK_BACKEND=software qs")
+	hl.exec_cmd("env QT_QUICK_BACKEND=software qs -d")
 	hl.exec_cmd("awww-daemon")
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
 	hl.exec_cmd("swaync")
