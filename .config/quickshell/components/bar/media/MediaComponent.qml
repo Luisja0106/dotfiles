@@ -39,6 +39,20 @@ Rectangle {
     }
   }
 
+  ProgressBar {
+    anchors {
+      left: parent.left
+      right: parent.right
+      bottom: parent.bottom
+      
+      margins: {
+        left: 5
+        right: 5
+        bottom: 1
+      }
+    }
+  }
+
   MouseArea {
     id: mouse
     anchors.fill: parent
