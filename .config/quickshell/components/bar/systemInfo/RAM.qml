@@ -1,5 +1,4 @@
 import Quickshell
-import Quickshell.Io
 import QtQuick
 import qs.services
 import qs.components.bar.utils
@@ -35,11 +34,18 @@ Rectangle {
   }
 
   MouseArea {
+    id: mouse
     anchors.fill: parent
     hoverEnabled: true
     cursorShape: Qt.PointingHandCursor
     onClicked: {
       Quickshell.execDetached(["ghostty", "--title=htop", "-e", "htop"])
     }
+  }
+
+  Tooltip {
+    target: root
+    shown: mouse.containsMouse
+    text: `${SystemStats.memUsedGb.toFixed(1)}G/${SystemStats.memTotalGb.toFixed(1)}G used`
   }
 }

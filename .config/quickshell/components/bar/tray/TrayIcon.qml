@@ -2,22 +2,33 @@ import Quickshell
 import Quickshell.Services.SystemTray
 import Quickshell.Widgets
 import QtQuick
-import qs.components.bar.utils
-
-import "../../../config/config.js" as Config
 
 IconImage {
   id: root
 
   required property SystemTrayItem modelData
+  required property var trayRoot
+  readonly property bool menuOpen: trayRoot.activeMenuIcon === root
 
   implicitSize: 16
   source: modelData.icon
 
+  Loader {
+    active: root.menuOpen && root.modelData.hasMenu
+    sourceComponent: TrayMenu {
+      target: root
+      rootMenu: root.modelData.menu
+      onCloseRequested: {
+        if (root.trayRoot.activeMenuIcon === root) {
+          root.trayRoot.activeMenuIcon = null
+        }
+      }
+    }
+  }
+
   function openMenu() {
-    const window = root.QsWindow.window
-    const position = window.contentItem.mapFromItem(root, 0, root.height)
-    modelData.display(window, position.x, position.y)
+    if (!root.modelData.hasMenu) return
+    root.trayRoot.activeMenuIcon = root.menuOpen ? null : root
   }
 
   MouseArea {
