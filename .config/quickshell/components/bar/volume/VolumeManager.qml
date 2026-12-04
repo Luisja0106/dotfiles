@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
 import qs.components.bar.utils
+import qs.components.utils
 import qs.services
 
 import "../../../config/config.js" as Config
@@ -9,20 +10,21 @@ Rectangle {
   id: root
   implicitHeight: Config.bar.pillHeight
   implicitWidth: volumeRow.implicitWidth + 12
-  color: Config.colors.surface
+  color: Theme.surface
   radius: height / 2
   Row {
     id: volumeRow
     anchors.centerIn: parent
     spacing: 6 
 
-    BarText {
-      text: {
-        if(Audio.muted) return ""
-        if(Audio.volume < 0.30) return ""
-        return ""
+    PhosphorIcon {
+      icon: {
+        if(Audio.muted) return "\uE45C"
+        if(Audio.volume < 0.30) return "\uE44C"
+        return "\uE44A"
       }
-      color: Audio.muted ? Config.colors.urgent : Config.colors.highlight
+      type: "fill"
+      color: Audio.muted ? Theme.urgent : Theme.highlight
     }
 
     BarText {

@@ -3,8 +3,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import QtQuick
 import qs.components.bar.utils
-
-import "../../../config/config.js" as Config
+import qs.services
 
 Rectangle {
   id: root
@@ -18,12 +17,13 @@ Rectangle {
     "gambit": ""
   }
 
-  readonly property var colors: {
-    "default": Config.colors.surface_variant,
-    "gambit": Config.colors.urgent
-  }
+  readonly property var colors: ({
+    "default": Theme.dark_9,
+    "gambit": Theme.urgent
+  })
 
   readonly property var defaultIcon: ""
+  readonly property var defaultColor: Theme.dark_9
 
   opacity: isActive ? 1 : 0
 
@@ -32,7 +32,7 @@ Rectangle {
 
   radius: height / 2
 
-  color: colors[submap] || Config.colors.muted
+  color: colors[submap] || defaultColor
 
   Behavior on opacity { NumberAnimation { duration: 80 } }
   Behavior on color { ColorAnimation { duration: 150 } }
@@ -67,7 +67,7 @@ Rectangle {
     id: submapText
     anchors.centerIn: parent
     text: root.icons[submap] ?? root.defaultIcon
-    color: Config.colors.fg
+    color: Theme.fg
   }
 
   MouseArea {

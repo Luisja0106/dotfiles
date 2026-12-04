@@ -1,15 +1,18 @@
 import Quickshell
 import QtQuick
-import QtQuick.Controls
 import qs.components.bar.utils
-
-import "../../../config/config.js" as Config
+import qs.services
 
 PopupWindow {
   id: calendarPopup
 
   required property Item target
   required property date currentDate
+  readonly property var calendarLocale: Qt.locale("en_US")
+  readonly property int displayYear: currentDate.getFullYear()
+  readonly property int displayMonth: currentDate.getMonth()
+  readonly property int todayDay: currentDate.getDate()
+  readonly property int firstWeekday: new Date(displayYear, displayMonth, 1).getDay()
 
   anchor.item: target
   anchor.edges: Edges.Bottom
@@ -25,10 +28,10 @@ PopupWindow {
     implicitWidth: content.implicitWidth + 24
     implicitHeight: content.implicitHeight + 24
     radius: 12
-    color: Config.colors.dark_9
+    color: Theme.dark_9
     border {
       width: 1
-      color: Config.colors.accent
+      color: Theme.accent
     }
 
     Column {
@@ -38,36 +41,53 @@ PopupWindow {
 
       BarText {
         anchors.horizontalCenter: parent.horizontalCenter
-        text: grid.locale.toString(calendarPopup.currentDate, "MMMM yyyy")
+        text: calendarPopup.calendarLocale.toString(calendarPopup.currentDate, "MMMM yyyy")
       }
 
-      DayOfWeekRow {
-        width: grid.width
-        locale: grid.locale
+      Grid {
+        width: 240
+        columns: 7
 
-        delegate: BarText {
-          required property string shortName
-          text: shortName
-          color: Config.colors.highlight
-          horizontalAlignment: Text.AlignHCenter
+        Repeater {
+          model: 7
+
+          delegate: BarText {
+            required property int index
+            width: 240 / 7
+            text: calendarPopup.calendarLocale.dayName(index === 0 ? 7 : index, Locale.ShortFormat)
+            color: Theme.highlight
+            horizontalAlignment: Text.AlignHCenter
+          }
         }
       }
 
-      MonthGrid {
+      Grid {
         id: grid
         width: 240
         height: 160
-        locale: Qt.locale("en_US")
-        month: calendarPopup.currentDate.getMonth()
-        year: calendarPopup.currentDate.getFullYear()
+        columns: 7
 
-        delegate: BarText {
-          required property var model
-          text: model.day
-          color: model.today ? Config.colors.accent : Config.colors.fg
-          opacity: model.month === grid.month ? 1 : 0.3
-          horizontalAlignment: Text.AlignHCenter
-          verticalAlignment: Text.AlignVCenter
+        Repeater {
+          model: 42
+
+          delegate: BarText {
+            required property int index
+            readonly property date cellDate: new Date(
+              calendarPopup.displayYear,
+              calendarPopup.displayMonth,
+              1 - calendarPopup.firstWeekday + index
+            )
+            readonly property bool inMonth: cellDate.getMonth() === calendarPopup.displayMonth
+            readonly property bool isToday: inMonth && cellDate.getDate() === calendarPopup.todayDay
+
+            width: grid.width / 7
+            height: grid.height / 6
+            text: cellDate.getDate()
+            color: isToday ? Theme.accent : Theme.fg
+            opacity: inMonth ? 1 : 0.3
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+          }
         }
       }
     }

@@ -11,9 +11,13 @@ Singleton {
   property real lastCpuIdle: 0
   property real lastCpuTotal: 0
   property int memUsage: 0
+  property real memUsedGb: 0
+  property real memTotalGb: 0
 
   function updateCpuUsage(content) {
-    const fields = content.split("\n")[0].trim().split(/\s+/)
+    const firstEnd = content.indexOf("\n")
+    const firstLine = firstEnd === -1 ? content : content.slice(0, firstEnd)
+    const fields = firstLine.trim().split(/\s+/)
     const idle = Number(fields[4]) + Number(fields[5])
     const total = fields.slice(1,9).reduce((a,b) => a + Number(b), 0)
     const totalDiff = total - lastCpuTotal
@@ -38,11 +42,19 @@ Singleton {
   }
 
   function updateMemUsage(content) {
-    const lines = content.split("\n")
-    const total = readMemValue(lines[0]) //line 0: MemTotal
-    const used = (total - readMemValue(lines[2])) //line 2: MemAvailable
+    const nl1 = content.indexOf("\n")
+    const nl2 = nl1 === -1 ? -1 : content.indexOf("\n", nl1 + 1)
+    const nl3 = nl2 === -1 ? -1 : content.indexOf("\n", nl2 + 1)
+    if (nl1 === -1 || nl2 === -1) return
+
+    const line0 = content.slice(0, nl1)
+    const line2 = nl3 === -1 ? content.slice(nl2 + 1) : content.slice(nl2 + 1, nl3)
+    const total = readMemValue(line0) // line 0: MemTotal
+    const used = total - readMemValue(line2) // line 2: MemAvailable
 
     if (total > 0 && used >= 0) {
+      memTotalGb = total / 1048576 //kb in gb
+      memUsedGb = used / 1048576
       memUsage = Math.round(100 * used / total)
     }
   }

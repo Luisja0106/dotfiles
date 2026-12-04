@@ -2,15 +2,18 @@ import Quickshell
 import Quickshell.Services.SystemTray
 import QtQuick
 import qs.components.bar.utils
+import qs.components.utils
+import qs.services
 
 import "../../../config/config.js" as Config
 
 Rectangle {
   id: root
+  property var activeMenuIcon: null
   implicitHeight: Config.bar.pillHeight
   implicitWidth: contentRow.implicitWidth + 12
   radius: height / 2
-  color: Config.colors.surface
+  color: Theme.surface
 
   HoverHandler {
     id: hover
@@ -23,7 +26,7 @@ Rectangle {
 
     Item {
       clip: true
-      implicitWidth: hover.hovered ? trayIcons.implicitWidth : 0
+      implicitWidth: (hover.hovered || root.activeMenuIcon !== null) ? trayIcons.implicitWidth : 0
       implicitHeight: trayIcons.implicitHeight
       anchors.verticalCenter: parent.verticalCenter
 
@@ -41,14 +44,15 @@ Rectangle {
 
         Repeater {
           model: SystemTray.items
-          delegate: TrayIcon {}
+          delegate: TrayIcon { trayRoot: root }
         }
       }
     }
-    BarText {
+    PhosphorIcon {
       anchors.verticalCenter: parent.verticalCenter
-      text: "󰇘"
-      color: Config.colors.highlight
+      icon: "\uE204"
+      type: "fill"
+      color: Theme.highlight
     }
   }
 }

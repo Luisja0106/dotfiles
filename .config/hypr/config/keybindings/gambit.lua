@@ -1,8 +1,10 @@
--- Switch to a submap called `resize`.
+-- Toggle the "gambit" submap natively via Lua API.
 local mainMod = "SUPER"
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle_gambit.sh"))
+hl.bind(mainMod .. " + SPACE", function()
+	local target = hl.get_current_submap() == "gambit" and "reset" or "gambit"
+	hl.dispatch(hl.dsp.submap(target))
+end, { submap_universal = true, description = "Toggle gambit submap" })
 
--- Start a submap called "resize".
 hl.define_submap("gambit", function()
 	hl.bind(mainMod .. " + K", hl.dsp.exec_cmd("pamixer -i 2"), { description = "Increase volume", repeating = true })
 	hl.bind(mainMod .. " + J", hl.dsp.exec_cmd("pamixer -d 2"), { description = "Decrease volume", repeating = true })
@@ -44,5 +46,4 @@ hl.define_submap("gambit", function()
 	hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"), { description = "Toggle notifications" })
 
 	hl.bind("escape", hl.dsp.submap("reset"), { description = "Exit submap" })
-	hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle_gambit.sh"))
 end)

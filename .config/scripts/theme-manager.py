@@ -37,6 +37,7 @@ ACTIVE_DIR = CONFIG_DIR / "theme-active"
 CURRENT_FILE = ACTIVE_DIR / "current.txt"
 GLOBAL_CSS_FILE = ACTIVE_DIR / "colors.css"
 PALETTE_JSON_FILE = ACTIVE_DIR / "palette.json"
+QUICKSHELL_JSON_FILE = ACTIVE_DIR / "quickshell.json"
 
 
 # ==============================================================================
@@ -214,19 +215,34 @@ export BAT_THEME="{apps['bat']}"
 """
 
 
+def generate_quickshell_json(colors: dict) -> str:
+    """
+    Generates JSON color palette consumed live by Quickshell's Theme singleton.
+    """
+    return json.dumps(colors, indent=2) + "\n"
+
+
 # ==============================================================================
 # 4. FILE WRITERS & APP UPDATERS
 # ==============================================================================
 def write_file(path: Path, content: str, dry_run: bool = False):
     """
-    Safely writes text content to a destination file, ensuring parent dirs exist.
+    Safely and atomically writes text content to a destination file,
+    ensuring parent directories exist so file watchers never read partial writes.
     """
     if dry_run:
         print(f"  [dry-run] Would write -> {path}")
         return
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content, encoding="utf-8")
+    tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
+    try:
+        tmp_path.write_text(content, encoding="utf-8")
+        os.replace(tmp_path, path)
+    except Exception:
+        if tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+        raise
 
 
 def update_herdr_config(theme_name: str, dry_run: bool = False):
@@ -479,6 +495,13 @@ def broadcast_reloads(nvim_colorscheme: str, dry_run: bool = False):
     except Exception:
         pass
 
+    # 9. Quickshell: Trigger theme FileView reload via IPC (handles first-write after startup)
+    if shutil.which("qs"):
+        try:
+            subprocess.run(["qs", "ipc", "call", "theme", "reload"], check=False, stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+        except Exception:
+            pass
+
 
 # ==============================================================================
 # 6. TERMINAL PALETTE PREVIEWER (ANSI 24-bit Truecolor)
@@ -547,6 +570,10 @@ def apply_theme_object(
     # 1. Global CSS (Waybar, Swaync, Wlogout, Walker)
     if should_update("css"):
         write_file(GLOBAL_CSS_FILE, generate_global_css(colors), dry_run)
+
+    # 1b. Quickshell bar palette (live-watched via FileView)
+    if should_update("quickshell"):
+        write_file(QUICKSHELL_JSON_FILE, generate_quickshell_json(colors), dry_run)
 
     # 2. Ghostty
     if should_update("ghostty"):

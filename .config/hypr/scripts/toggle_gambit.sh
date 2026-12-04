@@ -1,15 +1,8 @@
 #!/bin/bash
 
-#Setup
-DIR=/run/user/$UID/variables
-FILE="$DIR/gambit.activate"
-mkdir -p "$DIR"
-
-if [ -f "$FILE" ]; then
-    rm "$FILE"
+if [ "$(hyprctl submap | tr -d '[:space:]')" = "gambit" ]; then
     hyprctl dispatch "hl.dsp.submap('reset')"
 else
-    touch "$FILE"
     hyprctl dispatch "hl.dsp.submap('gambit')"
 fi
 

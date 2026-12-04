@@ -1,5 +1,4 @@
 import Quickshell
-import Quickshell.Io
 import QtQuick
 import qs.services
 import qs.components.bar.utils
@@ -9,7 +8,7 @@ import "../../../config/config.js" as Config
 Rectangle {
   id: root
 
-  color: Config.colors.dark_8
+  color: Theme.dark_8
   implicitHeight: Config.bar.pillHeight
   implicitWidth: memRow.implicitWidth + 12
   radius: height / 2
@@ -22,24 +21,31 @@ Rectangle {
     BarText {
       text:"RAM"
       color: {
-        if(SystemStats.memUsage >= 50 && SystemStats.memUsage < 80) return Config.colors.warning
-        if(SystemStats.memUsage >= 80) return Config.colors.error
-        return Config.colors.success
+        if(SystemStats.memUsage >= 50 && SystemStats.memUsage < 80) return Theme.warning
+        if(SystemStats.memUsage >= 80) return Theme.error
+        return Theme.success
       }
     }
   
     BarText {
       text:SystemStats.memUsage + "%"
-      color: Config.colors.fg
+      color: Theme.fg
     }
   }
 
   MouseArea {
+    id: mouse
     anchors.fill: parent
     hoverEnabled: true
     cursorShape: Qt.PointingHandCursor
     onClicked: {
       Quickshell.execDetached(["ghostty", "--title=htop", "-e", "htop"])
     }
+  }
+
+  Tooltip {
+    target: root
+    shown: mouse.containsMouse
+    text: `${SystemStats.memUsedGb.toFixed(1)}G/${SystemStats.memTotalGb.toFixed(1)}G used`
   }
 }

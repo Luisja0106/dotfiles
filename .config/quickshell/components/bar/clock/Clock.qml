@@ -1,15 +1,15 @@
 import Quickshell
 import QtQuick
 import qs.components.bar.utils
-
-import "../../../config/config.js" as Config
+import qs.services
+import qs.components.utils
 
 Rectangle {
   id: clock
   implicitHeight: clockRow.implicitHeight + 12
   implicitWidth: clockRow.implicitWidth + 15
   radius: height / 2
-  color: Config.colors.dark_8
+  color: Theme.dark_8
 
   SystemClock {
     id: systemClock
@@ -21,14 +21,15 @@ Rectangle {
     anchors.centerIn: parent
     spacing: 8
 
-    BarText {
-      text: ""
-      color: Config.colors.highlight
-    }
+    PhosphorIcon {
+      icon: "\uE19A"
+      type: "fill"
+      color: Theme.accent
+    } 
 
     BarText {
       text: Qt.formatDateTime(systemClock.date, "ddd, dd. MMM HH:mm")
-      color: Config.colors.fg
+      color: Theme.fg
     }
   }
 
@@ -38,9 +39,12 @@ Rectangle {
     hoverEnabled: true
   }
 
-  CalendarPopup {
-    target: clock
-    currentDate: systemClock.date
-    visible: mouse.containsMouse
+  Loader {
+    active: mouse.containsMouse
+    sourceComponent: CalendarPopup {
+      target: clock
+      currentDate: systemClock.date
+      visible: true
+    }
   }
 }
