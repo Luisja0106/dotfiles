@@ -30,7 +30,7 @@ Item {
   Connections {
     target: progressBar.player
 
-    onIsPlayingChanged: {
+    function onIsPlayingChanged() {
       if(!player.isPlaying) player.positionChanged()
     }
   }

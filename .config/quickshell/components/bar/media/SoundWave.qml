@@ -17,7 +17,7 @@ Item {
     property real barSpacing: 2
     property real barWidth: (soundWave.width - barSpacing * (barNumber - 1)) / barNumber
     property int minHeight: 4
-    property int maxHeight: soundWave.height - 4
+    property int maxHeight: soundWave.height - 6
 
     spacing: waveRow.barSpacing
 
