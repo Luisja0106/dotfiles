@@ -1,5 +1,4 @@
 import Quickshell
-import Quickshell.Wayland
 import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
@@ -10,6 +9,10 @@ import "../../config/config.js" as Config
 
 
 PanelWindow {
+  id: barWindow
+
+  screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
+
   anchors {
     top: true
     right: true

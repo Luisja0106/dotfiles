@@ -22,3 +22,4 @@
 /.engram
 /omp.cache
 /.atuin/logs
+/.config/quickshell/.qmlls.ini
