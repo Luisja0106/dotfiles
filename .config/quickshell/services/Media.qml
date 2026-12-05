@@ -48,6 +48,12 @@ Singleton {
   }
   readonly property bool canGoPrevious: currentPlayer?.canGoPrevious ?? false
   readonly property bool canGoNext: currentPlayer?.canGoNext ?? false
+  readonly property bool canVolume: {
+    return (currentPlayer?.volumeSupported && currentPlayer?.canControl) ?? false
+  }
+  readonly property real volume: {
+    return Math.max(0, Math.min(1, currentPlayer?.volume ?? 1))
+  }
 
 
 
@@ -103,12 +109,40 @@ Singleton {
   }
 
   function setPosition(ratio) {
-    if (canChangePosition) currentPlayer.position = ratio * currentPlayer.length
+    if (!canChangePosition) return
+    if (currentPlayer.length <= 0) return
+
+    const clamped = Math.max(0, Math.min(1, ratio))
+    currentPlayer.position = clamped * currentPlayer.length
+  }
+
+  // Some players (e.g. Riptide) keep `position` counting past `length`
+  // when loopState is Track: the audio restarts but the reported position
+  // does not. Reconstruct the real position from the remainder.
+  function trackPosition(player) {
+    if (!player) return 0
+
+    const total = player.length
+    const current = player.position
+    if (!(total > 0)) return Math.max(0, current)
+
+    if (player.loopState === MprisLoopState.Track && current > total) {
+      return current % total
+    }
+
+    return Math.max(0, Math.min(current, total))
   }
 
   function setSource(name) {
     const targetPlayer = players.find(player => player.dbusName === name)
     if (targetPlayer) selectedName = name
+  }
+
+  function setVolume(value) {
+    if (!canVolume) return
+
+    const clamped = Math.max(0, Math.min(1, value))
+    currentPlayer.volume = clamped
   }
 
   function toggleShuffle() {
