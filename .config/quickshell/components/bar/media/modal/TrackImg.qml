@@ -20,9 +20,13 @@ Item {
       id: art
       anchors.fill: parent
       source: Media.artUrl
-      sourceSize.width: 480
-      sourceSize.height: 480
+      // Card is 240px wide at 1x scale; decoding at 480 wasted 4x the pixels.
+      // Bump to 480 if the display is ever used at 2x scale.
+      sourceSize.width: 240
+      sourceSize.height: 240
       fillMode: Image.PreserveAspectCrop
+      // Do not retain decoded covers across track changes (QQuickPixmapCache growth).
+      cache: false
       asynchronous: true
       visible: status === Image.Ready
     }
