@@ -1,5 +1,6 @@
 import QtQuick
 import qs.components.bar.utils
+import qs.components.bar.media.modal
 import qs.components.utils
 import qs.services
 
@@ -7,6 +8,8 @@ import "../../../config/config.js" as Config
 
 Rectangle {
   id: media
+
+  property bool modalOpen: false
   implicitWidth: mediaRow.implicitWidth + 20
   implicitHeight: Config.bar.pillHeight
   radius: height / 2
@@ -53,6 +56,30 @@ Rectangle {
     }
   }
 
+  Loader {
+    id: modalLoader
+    active: modalOpen
+    sourceComponent: MediaModal {
+      target: media
+      isOpen: modalOpen
+    }
+  }
+
+  Connections {
+    target: modalLoader.item
+
+    function onCloseRequested() {
+      modalOpen = false
+    }
+  }
+
+  Connections {
+    target: Media
+
+    function onHasPlayersChanged() {
+      if(!Media.hasPlayers) modalOpen = false
+    }
+  }
   MouseArea {
     id: mouse
     anchors.fill: parent
@@ -62,6 +89,9 @@ Rectangle {
 
     onClicked: event => {
       if(event.button === Qt.LeftButton) Media.togglePlay()
+      if(event.button === Qt.RightButton) {
+        modalOpen = !modalOpen
+      }
     }
   }
 
