@@ -15,14 +15,11 @@ Item {
     if(player.length <= 0) return false
     return true
   }
-  readonly property real ratio: canShow ? Math.max(0, Math.min((player.position / player.length), 1)) : 0
+  readonly property real ratio: canShow ? Media.trackPosition(player) / player.length : 0
 
-  Timer {
+  FrameAnimation {
     id: updateTimer
-    interval: 500
     running: visible && player.isPlaying
-    repeat: true
-    triggeredOnStart: true
 
     onTriggered: player.positionChanged()
   }
