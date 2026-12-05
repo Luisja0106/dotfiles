@@ -32,6 +32,31 @@ Singleton {
   readonly property string artist: currentPlayer?.trackArtist || "Unknown Artist"
   readonly property string album: currentPlayer?.trackAlbum ?? ""
   readonly property string sourceName: currentPlayer?.identity ?? ""
+  readonly property string artUrl: currentPlayer?.trackArtUrl ?? ""
+  readonly property real length: currentPlayer?.length ?? 0 
+  readonly property bool canSeek: currentPlayer?.canSeek ?? false
+  readonly property bool canShuffle: {
+    return (currentPlayer?.shuffleSupported && currentPlayer?.canControl) ?? false
+  }
+  readonly property bool isShuffling: currentPlayer?.shuffle ?? false
+  readonly property bool canLoop : {
+    return (currentPlayer?.loopSupported && currentPlayer?.canControl) ?? false
+  }
+  readonly property int loopStatus: currentPlayer?.loopState ?? MprisLoopState.None
+  readonly property bool canChangePosition: {
+    return (canSeek && currentPlayer?.positionSupported) ?? false
+  }
+  readonly property bool canGoPrevious: currentPlayer?.canGoPrevious ?? false
+  readonly property bool canGoNext: currentPlayer?.canGoNext ?? false
+  readonly property bool canVolume: {
+    return (currentPlayer?.volumeSupported && currentPlayer?.canControl) ?? false
+  }
+  readonly property real volume: {
+    return Math.max(0, Math.min(1, currentPlayer?.volume ?? 1))
+  }
+
+
+
 
   function hasContent(player) {
     const isStopped = player.playbackState === MprisPlaybackState.Stopped
@@ -72,10 +97,68 @@ Singleton {
   }
 
   function previous() {
-    if (currentPlayer?.canGoPrevious) currentPlayer.previous()
+    if (canGoPrevious) currentPlayer.previous()
   }
 
   function next() {
-    if (currentPlayer?.canGoNext) currentPlayer.next()
+    if (canGoNext) currentPlayer.next()
   }
+
+  function seek(offset) {
+    if (canSeek) currentPlayer.seek(offset)
+  }
+
+  function setPosition(ratio) {
+    if (!canChangePosition) return
+    if (currentPlayer.length <= 0) return
+
+    const clamped = Math.max(0, Math.min(1, ratio))
+    currentPlayer.position = clamped * currentPlayer.length
+  }
+
+  // Some players (e.g. Riptide) keep `position` counting past `length`
+  // when loopState is Track: the audio restarts but the reported position
+  // does not. Reconstruct the real position from the remainder.
+  function trackPosition(player) {
+    if (!player) return 0
+
+    const total = player.length
+    const current = player.position
+    if (!(total > 0)) return Math.max(0, current)
+
+    if (player.loopState === MprisLoopState.Track && current > total) {
+      return current % total
+    }
+
+    return Math.max(0, Math.min(current, total))
+  }
+
+  function setSource(name) {
+    const targetPlayer = players.find(player => player.dbusName === name)
+    if (targetPlayer) selectedName = name
+  }
+
+  function setVolume(value) {
+    if (!canVolume) return
+
+    const clamped = Math.max(0, Math.min(1, value))
+    currentPlayer.volume = clamped
+  }
+
+  function toggleShuffle() {
+    if (canShuffle) currentPlayer.shuffle = !currentPlayer.shuffle
+  }
+
+  function toggleLoop() {
+    if(!canLoop) return
+
+    if(loopStatus === MprisLoopState.None) {
+      currentPlayer.loopState = MprisLoopState.Playlist
+    } else if(loopStatus === MprisLoopState.Playlist) {
+      currentPlayer.loopState = MprisLoopState.Track
+    } else {
+      currentPlayer.loopState = MprisLoopState.None
+    }
+  }
+
 }
