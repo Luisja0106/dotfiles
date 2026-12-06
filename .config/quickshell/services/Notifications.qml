@@ -6,8 +6,9 @@ import Quickshell.Services.Notifications
 Singleton {
   id: root
   
-  readonly property var allNotifications: server.trackedNotifications.values
-  readonly property int notificationCount: allNotifications.length
+  readonly property var model: server.trackedNotifications
+  readonly property var allNotifications: model ? model.values : []
+  readonly property int notificationCount: allNotifications ? allNotifications.length : 0
 
   NotificationServer {
     id: server
