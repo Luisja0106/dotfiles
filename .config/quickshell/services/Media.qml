@@ -2,7 +2,6 @@ pragma Singleton
 
 import Quickshell
 import Quickshell.Services.Mpris
-import QtQuick
 import Quickshell.Io
 
 Singleton {
