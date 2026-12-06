@@ -16,8 +16,25 @@ Singleton {
     imageSupported: true
 
     onNotification: n => {
-      console.log("Notification received:", n.appName, n.summary, n.body)
       n.tracked = true
+    }
+  }
+
+  function isCritical(notification) {
+    return notification.urgency === NotificationUrgency.Critical
+  }
+
+  function isLow(notification) {
+    return notification.urgency === NotificationUrgency.Low
+  }
+
+  function dismiss(notification) {
+    notification?.dismiss()
+  }
+
+  function dismissAll() {
+    for(const n of allNotifications) {
+      n.dismiss()
     }
   }
 }
