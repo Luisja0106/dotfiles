@@ -3,6 +3,7 @@ pragma Singleton
 import Quickshell
 import Quickshell.Services.Mpris
 import QtQuick
+import Quickshell.Io
 
 Singleton {
   id: root
@@ -116,9 +117,6 @@ Singleton {
     currentPlayer.position = clamped * currentPlayer.length
   }
 
-  // Some players (e.g. Riptide) keep `position` counting past `length`
-  // when loopState is Track: the audio restarts but the reported position
-  // does not. Reconstruct the real position from the remainder.
   function trackPosition(player) {
     if (!player) return 0
 
@@ -158,6 +156,26 @@ Singleton {
       currentPlayer.loopState = MprisLoopState.Track
     } else {
       currentPlayer.loopState = MprisLoopState.None
+    }
+  }
+
+  IpcHandler {
+    target: "Media"
+
+    function togglePlay() {
+      root.togglePlay()
+    }
+
+    function previous() {
+      root.previous()
+    }
+
+    function next() {
+      root.next()
+    }
+
+    function nextSource() {
+      root.cycle(1)
     }
   }
 
