@@ -8,10 +8,11 @@ end, { submap_universal = true, description = "Toggle gambit submap" })
 hl.define_submap("gambit", function()
 	hl.bind(mainMod .. " + K", hl.dsp.exec_cmd("pamixer -i 2"), { description = "Increase volume", repeating = true })
 	hl.bind(mainMod .. " + J", hl.dsp.exec_cmd("pamixer -d 2"), { description = "Decrease volume", repeating = true })
-	hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("playerctl play-pause "), { description = "Pause/Play music" })
-	hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("playerctl next "), { description = "next song" })
-	hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("playerctl previous "), { description = "previous song" })
+	hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("qs ipc call Media togglePlay"), { description = "Pause/Play music" })
+	hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("qs ipc call Media next"), { description = "next song" })
+	hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("qs ipc call Media previous"), { description = "previous song" })
 	hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("swaync-client -d -sw"), { description = "Toggle notifications" })
+	hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc call Media nextSource"), { description = "next source" })
 	hl.bind(mainMod .. " + CTRL + K", hl.dsp.exec_cmd("hyprctl kill"), { description = "Kill window" })
 	hl.bind(
 		mainMod .. " + G",
@@ -43,7 +44,6 @@ hl.define_submap("gambit", function()
 		hl.dsp.exec_cmd("~/.config/hypr/scripts/vnc_toggle.sh"),
 		{ description = "Toggle VNC server" }
 	)
-	hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"), { description = "Toggle notifications" })
 
 	hl.bind("escape", hl.dsp.submap("reset"), { description = "Exit submap" })
 end)
