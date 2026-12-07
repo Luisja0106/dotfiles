@@ -26,7 +26,7 @@ from pathlib import Path
 # ==============================================================================
 # All paths are calculated dynamically relative to the user's home directory.
 HOME = Path.home()
-DOTFILES = HOME / "dotfilesLuffy"
+DOTFILES = HOME / ".dotfiles"
 CONFIG_DIR = HOME / ".config"
 
 # Central registry of themes
