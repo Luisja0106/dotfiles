@@ -39,7 +39,7 @@ Rectangle {
     hoverEnabled: true
     cursorShape: Qt.PointingHandCursor
     onClicked: {
-      Quickshell.execDetached(["ghostty", "--title=htop", "-e", "htop"])
+      Quickshell.execDetached(["ghostty", "--title=htop", "-e", "nvtop"])
     }
   }
 
