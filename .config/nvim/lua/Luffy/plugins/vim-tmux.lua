@@ -7,7 +7,7 @@ return {
   config = function()
     dofile(
       vim.fn.expand(
-      "/home/luffy/.config/herdr/plugins/github-installations/vim-herdr-navigation-a8bf42123d81/32881-0/checkout/editor/nvim.lua")
+        "/home/luffy/.config/herdr/plugins/github-installations/vim-herdr-navigation-a8bf42123d81/13421-0/checkout/editor/nvim.lua")
     )
   end,
 }
