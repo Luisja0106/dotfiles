@@ -21,21 +21,21 @@ hl.bind(superALT .. " + T", hl.dsp.exec_cmd(music), { description = "Open music 
 hl.bind(mainMod .. " + Q", hl.dsp.window.close(), { description = "Close active window" })
 hl.bind(secondMod .. " + R", hl.dsp.reload_config(), { description = "Reload Hyprland config" })
 hl.bind(
-	secondMod .. " + S",
-	hl.dsp.exec_cmd("~/.config/walker/scripts/screenshoot.sh"),
-	{ description = "Restart Hyprland" }
+  secondMod .. " + S",
+  hl.dsp.exec_cmd("~/.config/walker/scripts/screenshoot.sh"),
+  { description = "Take a ScreenShot" }
 )
 hl.bind(secondMod .. " + Q", hl.dsp.window.kill(), { description = "Quit active window and all open instances" })
 hl.bind(superCTRL .. " + Q", hl.dsp.exec_cmd("wlogout"), { description = "open logout manager" })
 hl.bind(
-	mainMod .. " + F",
-	hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }),
-	{ description = "Toggle Fullscreen" }
+  mainMod .. " + F",
+  hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }),
+  { description = "Toggle Fullscreen" }
 )
 hl.bind(
-	mainMod .. " + M",
-	hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }),
-	{ description = "Toggle Maximize Window" }
+  mainMod .. " + M",
+  hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }),
+  { description = "Toggle Maximize Window" }
 )
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager), { description = "Open file manager" })
 hl.bind(superCTRL .. " + RETURN", hl.dsp.exec_cmd(launcher), { description = "Open application launcher" })
@@ -57,9 +57,9 @@ hl.bind(mainMod .. " + Tab", Toggle_layout_for_workspace, { description = "Toggl
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
-	local key = i % 10 -- 10 maps to key 0
-	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-	hl.bind(secondMod .. " + " .. key, hl.dsp.window.move({ workspace = i }))
+  local key = i % 10 -- 10 maps to key 0
+  hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+  hl.bind(secondMod .. " + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
 -- Example special workspace (scratchpad)
@@ -74,24 +74,24 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind(
-	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
-	{ locked = true, repeating = true }
+  "XF86AudioRaiseVolume",
+  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+  { locked = true, repeating = true }
 )
 hl.bind(
-	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
-	{ locked = true, repeating = true }
+  "XF86AudioLowerVolume",
+  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+  { locked = true, repeating = true }
 )
 hl.bind(
-	"XF86AudioMute",
-	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
-	{ locked = true, repeating = true }
+  "XF86AudioMute",
+  hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+  { locked = true, repeating = true }
 )
 hl.bind(
-	"XF86AudioMicMute",
-	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
-	{ locked = true, repeating = true }
+  "XF86AudioMicMute",
+  hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+  { locked = true, repeating = true }
 )
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
