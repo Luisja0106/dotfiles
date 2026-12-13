@@ -8,5 +8,5 @@ ShellRoot {
 
   NotificationAsideBar {}
 
-  // ControlPanel {}
+  ControlPanel {}
 }
