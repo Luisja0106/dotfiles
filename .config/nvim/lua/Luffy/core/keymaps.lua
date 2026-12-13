@@ -17,19 +17,20 @@ keymap("n", "x", '"_x', opts)
 keymap("v", "x", '"_x', opts)
 -- replace a wordl globally
 keymap(
-	"n",
-	"<leader>S",
-	[[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]],
-	{ desc = "Replace word under the cursor globally" }
+  "n",
+  "<leader>S",
+  [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]],
+  { desc = "Replace word under the cursor globally" }
 )
 --hl a text when is yank
 vim.api.nvim_create_autocmd("TextYankPost", {
-	desc = "Highlight when yanking text",
-	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
-	callback = function()
-		vim.hl.on_yank()
-	end,
+  desc = "Highlight when yanking text",
+  group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
+  callback = function()
+    vim.hl.hl_op()
+  end,
 })
+
 --yank to the clipboard
 keymap("n", "Y", '"+y', { desc = "Yank to the clipboard" })
 keymap("v", "Y", '"+y', { desc = "Yank to the clipboard" })
@@ -51,24 +52,24 @@ keymap("n", "j", "gj", { desc = "Better movement" })
 --Toggle visibility of LSP diagnostic
 local lspVisible = true
 keymap("n", "<leader>lx", function()
-	lspVisible = not lspVisible
-	vim.diagnostic.config({
-		virtual_text = lspVisible,
-		underline = lspVisible,
-	})
+  lspVisible = not lspVisible
+  vim.diagnostic.config({
+    virtual_text = lspVisible,
+    underline = lspVisible,
+  })
 end, { desc = "Toggle Lsp diagnostic" })
 --fxml options
 local fxml = vim.api.nvim_create_augroup("ConfigFxml", { clear = true })
 vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
-	pattern = "*.fxml",
-	group = fxml,
-	callback = function(event)
-		local cmd = "flatpak run com.gluonhq.SceneBuilder " .. vim.fn.shellescape(event.file)
-		keymap("n", "<leader>sb", function()
-			vim.fn.jobstart(cmd, { detach = true })
-		end, {
-			buffer = event.buf,
-			desc = "Open sceneBuilder",
-		})
-	end,
+  pattern = "*.fxml",
+  group = fxml,
+  callback = function(event)
+    local cmd = "flatpak run com.gluonhq.SceneBuilder " .. vim.fn.shellescape(event.file)
+    keymap("n", "<leader>sb", function()
+      vim.fn.jobstart(cmd, { detach = true })
+    end, {
+      buffer = event.buf,
+      desc = "Open sceneBuilder",
+    })
+  end,
 })

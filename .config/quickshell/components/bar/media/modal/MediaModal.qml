@@ -34,10 +34,9 @@ PopupWindow {
     y: 12
     implicitWidth: 340
 
-    radius: 24
     color: Theme.dark_9
-    border.width: 1
-    border.color: Theme.dark_7
+    border.width: 2
+    border.color: Theme.highlight
 
     ColumnLayout {
       id: layout
