@@ -45,9 +45,11 @@ Item {
     return `${minutes}:${rest.toString().padStart(2, "0")}`
   }
 
-  FrameAnimation {
-    running: root.canShow && root.player.isPlaying
-    onTriggered: root.player.positionChanged()
+  Timer {
+    interval: 500
+    repeat: true
+    running: root.canShow && root.visible && (root.player?.isPlaying ?? false)
+    onTriggered: root.player?.positionChanged()
   }
 
   Connections {

@@ -41,6 +41,9 @@ Item {
       Image {
         Layout.preferredWidth: 16
         Layout.preferredHeight: 16
+        sourceSize.width: 16
+        sourceSize.height: 16
+        asynchronous: true
         fillMode: Image.PreserveAspectFit
         visible: card.appIcon !== "" && status === Image.Ready
         source: card.appIcon !== "" ? Quickshell.iconPath(card.appIcon, true) : ""
@@ -82,6 +85,10 @@ Item {
           Layout.preferredWidth: 36
           Layout.preferredHeight: 36
           Layout.alignment: Qt.AlignTop
+          sourceSize.width: 36
+          sourceSize.height: 36
+          asynchronous: true
+          cache: false
           fillMode: Image.PreserveAspectFit
           visible: source.toString() !== "" && status === Image.Ready
           source: card.image !== "" ? card.image : (card.appIcon !== "" ? Quickshell.iconPath(card.appIcon, true) : "")

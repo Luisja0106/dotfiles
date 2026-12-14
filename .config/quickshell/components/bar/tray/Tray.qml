@@ -26,6 +26,7 @@ Rectangle {
 
     Item {
       clip: true
+      visible: implicitWidth > 0
       implicitWidth: (hover.hovered || root.activeMenuIcon !== null) ? trayIcons.implicitWidth : 0
       implicitHeight: trayIcons.implicitHeight
       anchors.verticalCenter: parent.verticalCenter

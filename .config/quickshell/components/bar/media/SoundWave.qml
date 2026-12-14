@@ -24,29 +24,37 @@ Item {
     Repeater {
       model: waveRow.barNumber
       delegate: Rectangle {
+        id: bar
         required property int index
+        readonly property real minScale: waveRow.minHeight / Math.max(1, waveRow.maxHeight)
 
         width: waveRow.barWidth
-        height: waveRow.minHeight
+        height: waveRow.maxHeight
         anchors.verticalCenter: parent.verticalCenter
         color: Theme.accent
         radius: 2
 
-        SequentialAnimation on height {
-          running: soundWave.isPlaying && soundWave.visible
-          loops: Animation.Infinite
-          alwaysRunToEnd: true
+        transform: Scale {
+          origin.x: bar.width / 2
+          origin.y: bar.height / 2
+          yScale: bar.minScale
 
-          NumberAnimation {
-            to: waveRow.maxHeight
-            duration: (200 + (index * 120))
-            easing.type: Easing.InOutSine
-          }
+          SequentialAnimation on yScale {
+            running: soundWave.isPlaying && soundWave.visible
+            loops: Animation.Infinite
+            alwaysRunToEnd: true
 
-          NumberAnimation {
-            to: waveRow.minHeight
-            duration: (200 + (index * 120))*0.8
-            easing.type: Easing.InOutSine
+            NumberAnimation {
+              to: 1.0
+              duration: 200 + (bar.index * 120)
+              easing.type: Easing.InOutSine
+            }
+
+            NumberAnimation {
+              to: bar.minScale
+              duration: (200 + (bar.index * 120)) * 0.8
+              easing.type: Easing.InOutSine
+            }
           }
         }
       }

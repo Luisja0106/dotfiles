@@ -98,7 +98,9 @@ Rectangle {
   Tooltip {
     target: media
     shown: mouse.containsMouse
-    text: `Source: ${Media.sourceName} (${Media.currentPlayerIndex + 1}/${Media.playerCount})`
+    text: mouse.containsMouse
+      ? `Source: ${Media.sourceName} (${Media.currentPlayerIndex + 1}/${Media.playerCount})`
+      : ""
   }
 
   WheelHandler {

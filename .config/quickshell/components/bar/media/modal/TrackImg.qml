@@ -56,6 +56,7 @@ Item {
       anchors.fill: parent
       color: "#99000000"
       opacity: hoverArea.containsMouse ? 1 : 0
+      visible: opacity > 0
 
       Behavior on opacity {
         NumberAnimation { duration: 150 }

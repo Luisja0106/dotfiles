@@ -46,6 +46,8 @@ Rectangle {
   Tooltip {
     target: root
     shown: mouse.containsMouse
-    text: `${SystemStats.memUsedGb.toFixed(1)}G/${SystemStats.memTotalGb.toFixed(1)}G used`
+    text: mouse.containsMouse
+      ? `${SystemStats.memUsedGb.toFixed(1)}G/${SystemStats.memTotalGb.toFixed(1)}G used`
+      : ""
   }
 }

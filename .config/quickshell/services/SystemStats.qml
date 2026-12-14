@@ -19,7 +19,10 @@ Singleton {
     const firstLine = firstEnd === -1 ? content : content.slice(0, firstEnd)
     const fields = firstLine.trim().split(/\s+/)
     const idle = Number(fields[4]) + Number(fields[5])
-    const total = fields.slice(1,9).reduce((a,b) => a + Number(b), 0)
+    let total = 0
+    for (let i = 1; i < 9; i++) {
+      total += Number(fields[i])
+    }
     const totalDiff = total - lastCpuTotal
 
     if (lastCpuTotal > 0 && totalDiff > 0) {

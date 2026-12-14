@@ -9,16 +9,8 @@ Singleton {
   
   readonly property var model: server.trackedNotifications
   readonly property alias historyModel: history
+  readonly property int maxHistory: 50
   ListModel { id: history }
-  readonly property var allNotifications: {
-    const resu = []
-    const total = history.count
-    if (total <= 0) return []
-    for (let i = 0; i < total; i++) {
-      resu.push(history.get(i))
-    }
-    return resu
-  }
   readonly property int notificationCount: history.count
 
   NotificationServer {
@@ -37,6 +29,9 @@ Singleton {
         urgency: n.urgency ?? NotificationUrgency.Normal,
         time: Qt.formatDateTime(new Date(), "HH:mm")
       })
+      if (history.count > root.maxHistory) {
+        history.remove(history.count - 1)
+      }
       n.tracked = true
     }
   }

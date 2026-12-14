@@ -17,11 +17,13 @@ Item {
   }
   readonly property real ratio: canShow ? Media.trackPosition(player) / player.length : 0
 
-  FrameAnimation {
+  Timer {
     id: updateTimer
-    running: visible && player.isPlaying
+    interval: 1000
+    repeat: true
+    running: progressBar.canShow && progressBar.visible && (progressBar.player?.isPlaying ?? false)
 
-    onTriggered: player.positionChanged()
+    onTriggered: progressBar.player?.positionChanged()
   }
 
   Connections {

@@ -6,8 +6,6 @@ import Quickshell.Io
 import qs.services
 import qs.components.controlPanel
 
-import "../../config/config.js" as Config
-
 PanelWindow {
   property bool centerOpen: false
   id: controlPanel

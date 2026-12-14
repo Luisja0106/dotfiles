@@ -38,9 +38,12 @@ Item {
       Image {
         Layout.preferredWidth: 16
         Layout.preferredHeight: 16
+        sourceSize.width: 16
+        sourceSize.height: 16
+        asynchronous: true
         fillMode: Image.PreserveAspectFit
         visible: source.toString() !== ""
-        source: Quickshell.iconPath(card.modelData.appIcon, true)
+        source: card.modelData.appIcon ? Quickshell.iconPath(card.modelData.appIcon, true) : ""
       }
 
       Text {
@@ -88,9 +91,13 @@ Item {
           Layout.preferredWidth: 40
           Layout.preferredHeight: 40
           Layout.alignment: Qt.AlignTop
+          sourceSize.width: 40
+          sourceSize.height: 40
+          asynchronous: true
+          cache: false
           fillMode: Image.PreserveAspectFit
           visible: source.toString() !== ""
-          source: card.modelData.image || Quickshell.iconPath(card.modelData.appIcon, true)
+          source: card.modelData.image || (card.modelData.appIcon ? Quickshell.iconPath(card.modelData.appIcon, true) : "")
         }
 
         ColumnLayout {

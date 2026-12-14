@@ -24,6 +24,7 @@ PanelWindow {
   implicitWidth: 400
   implicitHeight: list.height
   color: "transparent"
+  visible: list.count > 0
 
   exclusionMode: ExclusionMode.Ignore
 

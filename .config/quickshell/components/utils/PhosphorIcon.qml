@@ -8,26 +8,11 @@ Text {
   property int size: 18
   property string type: "bold"
 
-  FontLoader {
-    id: phosophorRegular
-    source: Qt.resolvedUrl("root:/assets/fonts/Phosphor.ttf")
-  }
-
-  FontLoader {
-    id: phosophorBold
-    source: Qt.resolvedUrl("root:/assets/fonts/Phosphor-Bold.ttf")
-  }
-
-  FontLoader {
-    id: phosophorFill
-    source: Qt.resolvedUrl("root:/assets/fonts/Phosphor-Fill.ttf")
-  }
-
   text: root.icon
   font.family: {
-    if(type === "bold") return phosophorBold.name
-    else if(type === "fill") return phosophorFill.name
-    else return phosophorRegular.name
+    if (type === "bold") return Theme.phosphorBoldFont
+    if (type === "fill") return Theme.phosphorFillFont
+    return Theme.phosphorRegularFont
   }
 
   font.pixelSize: root.size

@@ -26,6 +26,7 @@ Rectangle {
   readonly property var defaultColor: Theme.dark_9
 
   opacity: isActive ? 1 : 0
+  visible: opacity > 0
 
   implicitWidth: submapText.implicitWidth + 12
   implicitHeight: submapText.implicitHeight + 6

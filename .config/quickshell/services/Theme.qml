@@ -28,6 +28,25 @@ Singleton {
   property color border_active: parseColor(Config.colors.border_active, "#88c0d0")
   property color border_inactive: parseColor(Config.colors.border_inactive, "#4c566a")
 
+  FontLoader {
+    id: phosphorRegular
+    source: Qt.resolvedUrl("root:/assets/fonts/Phosphor.ttf")
+  }
+
+  FontLoader {
+    id: phosphorBold
+    source: Qt.resolvedUrl("root:/assets/fonts/Phosphor-Bold.ttf")
+  }
+
+  FontLoader {
+    id: phosphorFill
+    source: Qt.resolvedUrl("root:/assets/fonts/Phosphor-Fill.ttf")
+  }
+
+  readonly property string phosphorRegularFont: phosphorRegular.name
+  readonly property string phosphorBoldFont: phosphorBold.name
+  readonly property string phosphorFillFont: phosphorFill.name
+
   function parseColor(value, fallback) {
     if (typeof value !== "string" || value.length === 0) {
       return fallback

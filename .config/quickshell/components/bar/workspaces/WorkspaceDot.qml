@@ -10,7 +10,7 @@ Rectangle {
  id: dot
  
  required property int modelData
- property var ws: Hyprland.workspaces.values.find(w => w.id === modelData)
+ property var ws: workspaces.workspaceMap[modelData] ?? null
  property bool isCurrentWorkspace: ws?.focused ?? false
  property bool isUrgentWorkspace: ws?.urgent ?? false
  readonly property bool isExtraWs: modelData > workspaces.workspacesIds.length

@@ -14,6 +14,14 @@ Rectangle {
 
 
 
+  readonly property var workspaceMap: {
+    const map = {}
+    for (const w of Hyprland.workspaces.values) {
+      map[w.id] = w
+    }
+    return map
+  }
+
   readonly property var workspacesIds: {
     const ids = [1, 2, 3, 4 , 5]
 
