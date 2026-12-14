@@ -1,12 +1,14 @@
 pragma Singleton
 
 import Quickshell
+import Quickshell.Io
 import QtQuick
 import Quickshell.Services.Notifications
 
 Singleton {
   id: root
-  
+
+  property bool dnd: false
   readonly property var model: server.trackedNotifications
   readonly property alias historyModel: history
   readonly property int maxHistory: 50
@@ -32,7 +34,9 @@ Singleton {
       if (history.count > root.maxHistory) {
         history.remove(history.count - 1)
       }
-      n.tracked = true
+      if (!root.dnd) {
+        n.tracked = true
+      }
     }
   }
 
@@ -54,5 +58,22 @@ Singleton {
 
   function clearAllHistoryNotifications(){
     history.clear()
+  }
+
+  function toggleDnd() {
+    dnd = !dnd
+    if (dnd) {
+      for (const n of [...server.trackedNotifications.values]) {
+        n.tracked = false
+      }
+    }
+  }
+
+  IpcHandler {
+    target: "notifications"
+
+    function toggleDnd(): void {
+      root.toggleDnd()
+    }
   }
 }

@@ -7,18 +7,17 @@ import qs.services
 import qs.components.controlPanel
 
 PanelWindow {
-  property bool centerOpen: false
   id: controlPanel
   screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
   exclusionMode: ExclusionMode.Ignore
-  visible: centerOpen
+  visible: ShellState.controlPanelOpen
 
   IpcHandler {
     target: "controlPanel"
 
-    function toggle(): void {controlPanel.centerOpen = !controlPanel.centerOpen}
-    function show(): void { controlPanel.centerOpen = true}
-    function hide(): void { controlPanel.centerOpen = false}
+    function toggle(): void { ShellState.controlPanelOpen = !ShellState.controlPanelOpen }
+    function show(): void { ShellState.controlPanelOpen = true }
+    function hide(): void { ShellState.controlPanelOpen = false }
   }
 
   anchors {
