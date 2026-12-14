@@ -10,7 +10,7 @@ Item {
   required property var modelData
   required property int index
 
-  readonly property var prev: index > 0 ? (Notifications.allNotifications?.[index - 1] ?? null) : null
+  readonly property var prev: index > 0 ? (Notifications.model?.values?.[index - 1] ?? null) : null
   readonly property bool firstOfApp: !prev || prev.appName !== card.modelData.appName
 
   readonly property bool hovered: hover.hovered

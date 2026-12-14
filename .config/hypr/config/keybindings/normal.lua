@@ -53,6 +53,7 @@ hl.bind(secondMod .. " + l", hl.dsp.window.move({ direction = "right" }), { desc
 hl.bind(secondMod .. " + k", hl.dsp.window.move({ direction = "up" }), { description = "Move window up" })
 hl.bind(secondMod .. " + j", hl.dsp.window.move({ direction = "down" }), { description = "Move window down" })
 hl.bind(mainMod .. " + Tab", Toggle_layout_for_workspace, { description = "Toggle layout for workspace" })
+hl.bind(mainMod .. " + o", hl.dsp.exec_cmd("qs ipc call controlPanel toggle"), { description = "Toggle control panel" })
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]

@@ -46,9 +46,14 @@ PanelWindow {
 
     ColumnLayout {
       id: column
+      anchors.fill: parent
+      anchors.margins: 12
       spacing: 10
 
-      NotificationHistory {}
+      NotificationHistory {
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+      }
     }
   }
 
