@@ -7,6 +7,7 @@ import "../../config/config.js" as Config
 
 Rectangle {
   id: root
+  implicitHeight: 380
   color: Theme.dark_9
   border.width: 1
   border.color: Theme.dark_7

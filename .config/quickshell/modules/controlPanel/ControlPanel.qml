@@ -52,6 +52,10 @@ PanelWindow {
 
       NotificationHistory {
         Layout.fillWidth: true
+        Layout.preferredHeight: 380
+      }
+
+      Item {
         Layout.fillHeight: true
       }
     }
