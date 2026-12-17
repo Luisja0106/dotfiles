@@ -19,6 +19,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 # ==============================================================================
@@ -427,6 +428,44 @@ def update_qt(colors: dict, kvantum_theme: str | None = None, dry_run: bool = Fa
 # ==============================================================================
 # 5. LIVE PROCESS RELOADER (Broadcasts reloads without app restarts)
 # ==============================================================================
+def is_walker_running() -> bool:
+    result = subprocess.run(["pgrep", "-x", "walker"], capture_output=True, check=False)
+    return result.returncode == 0
+
+
+def restart_walker(timeout: float = 3.0):
+    try:
+        if not is_walker_running():
+            return
+
+        # 1. Stop the old service and wait until it is really gone
+        try:
+            subprocess.run(["killall", "-w", "walker"], check=False,
+                           stderr=subprocess.DEVNULL, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            # It refused to close, so force it
+            subprocess.run(["killall", "-9", "-w", "walker"], check=False,
+                           stderr=subprocess.DEVNULL, timeout=timeout)
+
+        # 2. Launch the new service
+        launch = subprocess.run(
+            ["hyprctl", "dispatch", 'hl.dsp.exec_cmd("walker --gapplication-service")'],
+            capture_output=True, text=True, check=False, timeout=timeout,
+        )
+
+        # 3. Verify that it appeared
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            if is_walker_running():
+                return
+            time.sleep(0.1)
+
+        reply = (launch.stdout or launch.stderr).strip()
+        print(f"[Warning] Walker did not start. hyprctl said: {reply}", file=sys.stderr)
+
+    except (OSError, subprocess.TimeoutExpired) as err:
+        print(f"[Warning] Could not restart Walker: {err}", file=sys.stderr)
+
 def broadcast_reloads(nvim_colorscheme: str, dry_run: bool = False):
     """
     Sends signals or commands to running applications so they refresh their styling.
@@ -488,10 +527,7 @@ def broadcast_reloads(nvim_colorscheme: str, dry_run: bool = False):
 
     # 8. Walker: Restart walker service via hyprctl dispatch to reload theme CSS
     try:
-        check_walker = subprocess.run(["pgrep", "-x", "walker"], capture_output=True, check=False)
-        if check_walker.returncode == 0:
-            subprocess.run(["killall", "walker"], check=False, stderr=subprocess.DEVNULL)
-            subprocess.run(["hyprctl", "dispatch", 'hl.dsp.exec_cmd("walker --gapplication-service")'], check=False, stderr=subprocess.DEVNULL)
+        restart_walker()
     except Exception:
         pass
 

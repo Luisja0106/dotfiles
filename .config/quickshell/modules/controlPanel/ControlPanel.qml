@@ -29,7 +29,7 @@ PanelWindow {
   margins {
     top: 55
     right: 20
-    bottom: 10
+    bottom: 20
   }
 
   implicitWidth: 400
