@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import qs.services
 
-import "../../config/config.js" as Config
+import "../../../config/config.js" as Config
 
 Rectangle {
   id: root

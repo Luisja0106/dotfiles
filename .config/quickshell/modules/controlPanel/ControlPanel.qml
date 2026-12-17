@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Io
 import qs.services
-import qs.components.controlPanel
+import qs.components.controlPanel.notifications
 
 PanelWindow {
   id: controlPanel

@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Services.Notifications
 import qs.services
 
-import "../../config/config.js" as Config
+import "../../../config/config.js" as Config
 
 Item {
   id: card
